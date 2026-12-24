@@ -6,6 +6,15 @@
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="briefing">
   <title>Critical Thinking Exam Study Workbench — SNSPA 2026–2027</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ctw-theme');
+        var theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,6 +42,7 @@
 
     document.addEventListener('DOMContentLoaded', function () {
       var bar = document.createElement('div');
+      bar.id = 'ctw-profile-bar';
       bar.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:9999;display:flex;gap:6px;align-items:center;font:13px "Plus Jakarta Sans",sans-serif';
       var btn = 'padding:6px 10px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer';
       bar.innerHTML =
@@ -1057,9 +1067,213 @@
       }
     }
   </style>
+
+  <style id="workbench-redesign">
+    :root {
+      color-scheme: light;
+      --background: #f3f5f8;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf1f5;
+      --surface-container-high: #e2e8ef;
+      --on-surface: #182433;
+      --on-surface-variant: #637184;
+      --outline: #263648;
+      --outline-variant: #dce3eb;
+      --btn-secondary-border: #cbd5df;
+      --primary: #20364d;
+      --on-primary: #ffffff;
+      --primary-container: #dceaf5;
+      --on-primary-container: #20364d;
+      --secondary: #386987;
+      --secondary-soft: #e6f0f6;
+      --tertiary: #916b2b;
+      --tag-bg: #f3ead7;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --positive: #287452;
+      --positive-soft: #e5f3ec;
+      --warning: #916b2b;
+      --warning-soft: #f6eddc;
+      --data-1: #386987;
+      --data-2: #c18b35;
+      --data-3: #368263;
+      --data-4: #b65b50;
+      --data-context: #c6d0db;
+      --focus: #4787ad;
+      --rounded: .55rem;
+      --rounded-lg: .85rem;
+      --card-border: 1px solid var(--outline-variant);
+      --section-rule: 1px solid var(--outline-variant);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #111923;
+      --surface-container-low: #1b2734;
+      --surface-container: #222f3e;
+      --surface-container-high: #2b3a4b;
+      --on-surface: #edf2f7;
+      --on-surface-variant: #aab8c7;
+      --outline: #d8e2ec;
+      --outline-variant: #344456;
+      --btn-secondary-border: #526477;
+      --primary: #d9e8f4;
+      --on-primary: #172433;
+      --primary-container: #344e65;
+      --on-primary-container: #eaf3fa;
+      --secondary: #83b7d5;
+      --secondary-soft: #263f51;
+      --tertiary: #e4bd76;
+      --tag-bg: #443a29;
+      --error: #ff8b82;
+      --error-soft: #492b2b;
+      --positive: #79c7a1;
+      --positive-soft: #203d32;
+      --warning: #e4bd76;
+      --warning-soft: #443a29;
+      --data-1: #83b7d5;
+      --data-2: #e4bd76;
+      --data-3: #79c7a1;
+      --data-4: #f08e83;
+      --data-context: #536477;
+      --focus: #91c8e8;
+    }
+    html, body { min-height: 100%; background: var(--background); color: var(--on-surface); }
+    body { transition: background-color .2s ease, color .2s ease; }
+    .app-layout { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0,1fr); }
+    .app-sidebar { position: sticky; top: 0; height: 100vh; padding: 26px 16px 18px; background: #19293a; color: #edf3f8; display: flex; flex-direction: column; gap: 27px; z-index: 20; }
+    .brand-lockup { display:flex; align-items:center; gap:12px; color:#f4f7fa; text-decoration:none; padding: 2px 9px 16px; border-bottom:1px solid rgba(255,255,255,.13); }
+    .brand-mark { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; background:#dceaf5; color:#20364d; flex:0 0 auto; }
+    .brand-lockup strong { display:block; font-size:.72rem; letter-spacing:.075em; font-weight:700; }
+    .brand-lockup small { display:block; margin-top:3px; color:#aebdcb; font-size:.69rem; letter-spacing:.04em; }
+    .sidebar-label { color:#91a2b3; font:600 .66rem var(--font-label); letter-spacing:.12em; padding:0 11px 9px; }
+    .sidebar-nav { display:grid; gap:5px; }
+    .sidebar-link { width:100%; min-height:43px; border:0; border-radius:9px; padding:0 11px; display:flex; align-items:center; gap:12px; color:#bdc9d5; background:transparent; font:500 .84rem var(--font-body); text-align:left; cursor:pointer; transition:background .16s ease,color .16s ease; }
+    .sidebar-link svg { width:17px; height:17px; flex:0 0 auto; }
+    .sidebar-link:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .sidebar-link.active { background:#30485f; color:#fff; box-shadow:inset 3px 0 #9bc5df; }
+    .side-count { margin-left:auto; color:#aebdcb; font: .68rem var(--font-label); }
+    .sidebar-bottom { margin-top:auto; display:grid; gap:8px; }
+    .theme-toggle { border:1px solid rgba(255,255,255,.13); }
+    .sidebar-footnote { display:flex; align-items:center; gap:8px; padding:11px; color:#9eafbf; font-size:.7rem; }
+    .status-dot { width:7px; height:7px; border-radius:50%; display:inline-block; background:#70c49a; box-shadow:0 0 0 3px rgba(112,196,154,.13); }
+    .app-main { min-width:0; }
+    .page-shell { max-width:1600px; padding:34px clamp(22px,3vw,48px) 64px; gap:25px; }
+    header { display:flex; flex-direction:column; gap:18px; }
+    header .dossier-bar { border:0; padding:0; margin:0; }
+    header .header-grid { display:block; }
+    header .title { display:none; }
+    header .standfirst { display:none; }
+    .header-actions { justify-content:flex-end; }
+    .header-actions .btn { min-height:39px; }
+    .dossier-pill { border-radius:5px; }
+    .dashboard-panel { display:grid; gap:24px; }
+    .dashboard-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; padding:9px 0 2px; }
+    .eyebrow,.card-kicker { color:var(--secondary); font:600 .68rem var(--font-label); letter-spacing:.11em; }
+    .dashboard-title { margin:7px 0 2px; color:var(--on-surface); font-size:clamp(2rem,3vw,2.7rem); line-height:1.15; letter-spacing:-.045em; }
+    .dashboard-subtitle { margin:0; color:var(--on-surface-variant); font-size:.94rem; }
+    .dashboard-date { display:flex; align-items:center; gap:9px; padding:10px 13px; border:1px solid var(--outline-variant); border-radius:9px; color:var(--on-surface-variant); font: .68rem var(--font-label); letter-spacing:.04em; white-space:nowrap; }
+    .dashboard-section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:-9px; }
+    .dashboard-section-heading h2 { margin:0; font-size:1.08rem; letter-spacing:-.02em; }
+    .dashboard-section-heading p { margin:3px 0 0; color:var(--on-surface-variant); font-size:.82rem; }
+    .live-label { display:flex; align-items:center; gap:8px; color:var(--on-surface-variant); font: .64rem var(--font-label); letter-spacing:.07em; }
+    .kpi-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .figure-card { border-radius:12px; padding:19px; box-shadow:0 2px 8px rgba(24,36,51,.025); min-height:148px; }
+    .kpi-value { font-family:var(--font-body); font-size:1.8rem; font-weight:700; letter-spacing:-.04em; }
+    .progress-track { height:6px; border-radius:20px; }
+    .progress-fill { border-radius:20px; }
+    .dashboard-lower-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .dashboard-action-card { display:flex; flex-direction:column; align-items:flex-start; gap:13px; padding:22px; background:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:13px; }
+    .action-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:10px; color:var(--secondary); background:var(--secondary-soft); }
+    .action-icon svg { width:19px; height:19px; }
+    .dashboard-action-card h3 { margin:5px 0 4px; font-size:1rem; }
+    .dashboard-action-card p { margin:0; max-width:560px; color:var(--on-surface-variant); font-size:.83rem; line-height:1.65; }
+    .dashboard-action-card .btn { margin-top:auto; }
+    .btn-primary { background:var(--secondary); border-color:var(--secondary); color:#fff; }
+    .btn-primary:hover { filter:brightness(1.08); }
+    .mode-nav { display:none !important; }
+    #panel-dossiers,#panel-quiz,#panel-glossary,#panel-seminars { min-width:0; }
+    .dossier-workbench { gap:18px; }
+    .reading-item,.inspector-card,.quiz-card,.aside-box,.term-card,.seminar-card,.figure-card { border-radius:11px; }
+    .inspector-card,.quiz-card,.aside-box,.seminar-card { background:var(--surface-container-low); }
+    input,select,textarea { color:var(--on-surface); }
+    .input-control,.select-control { background:var(--surface-container-low); border-color:var(--outline-variant); }
+    .reading-item { background:var(--surface-container-low); border-color:var(--outline-variant); }
+    .reading-item[aria-current="true"] { background:var(--secondary-soft); border-color:var(--secondary); }
+    .contrast-table-wrap { border-color:var(--outline-variant); border-radius:11px; }
+    table.briefing-table th { background:var(--surface-container); }
+    .btn-secondary { background:var(--surface-container-low); color:var(--on-surface); border-color:var(--btn-secondary-border); }
+    .btn-secondary:hover { background:var(--surface-container); }
+    .save-status { background:var(--surface-container); padding:7px 10px; border-radius:7px; }
+    #ctw-profile-bar { background:var(--surface-container-low) !important; border:1px solid var(--outline-variant); border-radius:10px; padding:6px; box-shadow:0 8px 24px rgba(0,0,0,.12); }
+    #ctw-profile-bar button { background:var(--surface-container) !important; color:var(--on-surface) !important; border-color:var(--outline-variant) !important; }
+    :root[data-theme="dark"] body { background:var(--background); }
+    :root[data-theme="dark"] .app-sidebar { background:#0b121b; border-right:1px solid #263647; }
+    :root[data-theme="dark"] .sidebar-link.active { background:#263b4f; }
+    :root[data-theme="dark"] .figure-card,:root[data-theme="dark"] .dashboard-action-card { box-shadow:none; }
+    :root[data-theme="dark"] .reading-item[aria-current="true"] { background:#263b4f; }
+    :root[data-theme="dark"] .dossier-pill { background:var(--primary-container); color:var(--on-primary-container); }
+    :root[data-theme="dark"] .mode-count { background:var(--surface-container-high); color:var(--on-surface); }
+    :root[data-theme="dark"] .tag { background:var(--surface-container-high); color:var(--on-surface-variant); }
+    :root[data-theme="dark"] .tag.positive { background:var(--positive-soft); color:var(--positive); }
+    :root[data-theme="dark"] .tag.petrol { background:var(--secondary-soft); color:var(--secondary); }
+    :root[data-theme="dark"] .btn-danger-outline { color:var(--error); border-color:var(--error); }
+    :root[data-theme="dark"] .quiz-nav-btn { color:var(--on-surface); }
+    :root[data-theme="dark"] .quiz-nav-btn.correct { background:var(--positive-soft); color:var(--positive); }
+    :root[data-theme="dark"] .quiz-nav-btn.incorrect { background:var(--error-soft); color:var(--error); }
+    :root[data-theme="dark"] .inline-status { background:var(--positive-soft); color:var(--positive); }
+    :root[data-theme="dark"] .error, :root[data-theme="dark"] .tag.error { color:var(--error); }
+    * { scrollbar-color:var(--outline-variant) transparent; }
+    @media (max-width:1100px) { .app-layout { grid-template-columns:220px minmax(0,1fr); } .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:760px) {
+      .app-layout { display:block; }
+      .app-sidebar { position:sticky; top:0; height:auto; padding:10px 13px; display:block; }
+      .brand-lockup { padding:2px 4px 10px; border:0; }
+      .brand-mark { width:32px; height:32px; }
+      .sidebar-label,.sidebar-bottom,.sidebar-footnote { display:none; }
+      .sidebar-nav { display:flex; overflow-x:auto; gap:5px; padding-top:8px; scrollbar-width:none; }
+      .sidebar-nav::-webkit-scrollbar { display:none; }
+      .sidebar-link { width:auto; min-width:max-content; min-height:38px; padding:0 10px; font-size:.76rem; }
+      .sidebar-link.active { box-shadow:inset 0 -2px #9bc5df; }
+      .side-count { display:none; }
+      .app-main { width:100%; }
+      .page-shell { padding:22px 15px 48px; gap:20px; }
+      .dashboard-heading { align-items:flex-start; flex-direction:column; }
+      .dashboard-date { display:none; }
+      .dashboard-section-heading { align-items:flex-start; flex-direction:column; }
+      .dashboard-lower-grid { grid-template-columns:1fr; }
+      .header-actions { justify-content:flex-start; }
+      #ctw-profile-bar { position:static !important; margin:12px auto; width:max-content; max-width:calc(100% - 20px); flex-wrap:wrap; justify-content:center; }
+    }
+    @media (max-width:480px) { .kpi-grid { grid-template-columns:1fr 1fr; gap:9px; } .figure-card { padding:13px; min-height:136px; } .kpi-value { font-size:1.45rem; } .kpi-sub { font-size:.72rem; } .header-actions .btn { font-size:.75rem; padding:.45rem .6rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
+  </style>
+
 </head>
 <body>
-  <div class="page-shell">
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Main navigation">
+      <a class="brand-lockup" href="#dashboard" onclick="switchTab('dashboard'); return false;">
+        <span class="brand-mark"><i data-lucide="graduation-cap" width="21" height="21" aria-hidden="true"></i></span>
+        <span><strong>STUDY WORKBENCH</strong><small>SNSPA · 2026–2027</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link" id="side-dashboard" onclick="switchTab('dashboard')"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Dashboard</span></button>
+        <button type="button" class="sidebar-link" id="side-dossiers" onclick="switchTab('dossiers')"><i data-lucide="book-open" aria-hidden="true"></i><span>Reading Library</span><span class="side-count">18</span></button>
+        <button type="button" class="sidebar-link" id="side-quiz" onclick="switchTab('quiz')"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>Exam Simulator</span><span class="side-count">55</span></button>
+        <button type="button" class="sidebar-link" id="side-glossary" onclick="switchTab('glossary')"><i data-lucide="brain" aria-hidden="true"></i><span>Active Recall</span><span class="side-count">70+</span></button>
+        <button type="button" class="sidebar-link" id="side-seminars" onclick="switchTab('seminars')"><i data-lucide="layers" aria-hidden="true"></i><span>Seminars &amp; Scope</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">PREFERENCES</div>
+        <button type="button" class="sidebar-link theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Switch colour theme">
+          <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i><span id="theme-label">Dark mode</span>
+        </button>
+        <div class="sidebar-footnote"><span class="status-dot"></span> Progress saved locally</div>
+      </div>
+    </aside>
+    <div class="app-main">
+      <div class="page-shell">
     <!-- Top Dossier Header -->
     <header>
       <div class="dossier-bar">
@@ -1093,7 +1307,17 @@
       </div>
     </header>
 
-    <!-- Live Readiness KPIs -->
+    <!-- Dashboard -->
+    <section id="panel-dashboard" class="dashboard-panel">
+      <div class="dashboard-heading">
+        <div>
+          <div class="eyebrow">YOUR STUDY OVERVIEW</div>
+          <h1 class="dashboard-title">Welcome back.</h1>
+          <p class="dashboard-subtitle">A clear view of your Critical Thinking exam preparation.</p>
+        </div>
+        <div class="dashboard-date"><i data-lucide="calendar-days" width="16" height="16" aria-hidden="true"></i><span>2026–2027 EXAM WORKSPACE</span></div>
+      </div>
+      <div class="dashboard-section-heading"><div><h2>Preparation overview</h2><p>Your progress across the course materials.</p></div><span class="live-label"><span class="status-dot"></span> LIVE PROGRESS</span></div>
     <section aria-label="Exam Readiness Overview" class="kpi-grid">
       <div class="figure-card">
         <div class="kpi-top">
@@ -1133,6 +1357,19 @@
         <div class="kpi-value" id="kpi-checklist">0 / 7</div>
         <div class="kpi-sub" id="kpi-checklist-sub">Final readiness verification</div>
         <div class="progress-track"><div class="progress-fill" id="bar-checklist" style="width: 0%"></div></div>
+      </div>
+    </section>
+      <div class="dashboard-lower-grid">
+        <section class="dashboard-action-card">
+          <div class="action-icon"><i data-lucide="book-open-check" aria-hidden="true"></i></div>
+          <div><span class="card-kicker">RECOMMENDED STARTING POINT</span><h3>Continue with your readings</h3><p>Review the course texts, revisit key arguments and mark readings when you can recall them confidently.</p></div>
+          <button type="button" class="btn btn-primary" onclick="switchTab('dossiers')">Open reading library <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i></button>
+        </section>
+        <section class="dashboard-action-card secondary-action-card">
+          <div class="action-icon"><i data-lucide="target" aria-hidden="true"></i></div>
+          <div><span class="card-kicker">TEST YOUR KNOWLEDGE</span><h3>Practice before the exam</h3><p>Work through the 55 practice questions and use missed answers to identify what needs another review.</p></div>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('quiz')">Open exam simulator <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i></button>
+        </section>
       </div>
     </section>
 
@@ -1398,6 +1635,8 @@
         </div>
       </div>
     </section>
+      </div>
+    </div>
   </div>
 
   <api-shim></api-shim>
@@ -2123,7 +2362,8 @@
     // PERSISTENT APPLICATION STATE
     // =========================================================================
     const DEFAULT_STATE = {
-      activeTab: `dossiers`,
+      uiVersion: 2,
+      activeTab: `dashboard`,
       selectedReadingId: `cernat-ct`,
       masteredReadings: [],
       readingConfidence: {},
@@ -2188,12 +2428,39 @@
     }
 
     // =========================================================================
+    // THEME MANAGEMENT
+    // =========================================================================
+    function applyTheme(theme) {
+      const safeTheme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.dataset.theme = safeTheme;
+      document.documentElement.style.colorScheme = safeTheme;
+      try { localStorage.setItem(`ctw-theme`, safeTheme); } catch (e) {}
+      const label = document.getElementById(`theme-label`);
+      const icon = document.getElementById(`theme-icon`);
+      const button = document.getElementById(`theme-toggle`);
+      if (label) label.textContent = safeTheme === `dark` ? `Light mode` : `Dark mode`;
+      if (icon) icon.setAttribute(`data-lucide`, safeTheme === `dark` ? `sun` : `moon`);
+      if (button) button.setAttribute(`aria-label`, safeTheme === `dark` ? `Switch to light mode` : `Switch to dark mode`);
+      refreshIcons();
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.dataset.theme === `dark` ? `light` : `dark`);
+    }
+
+    // =========================================================================
     // TAB & KPI RENDERING
     // =========================================================================
     function switchTab(tabId) {
       appState.activeTab = tabId;
-      const tabs = [`dossiers`, `quiz`, `glossary`, `seminars`];
+      const tabs = [`dashboard`, `dossiers`, `quiz`, `glossary`, `seminars`];
       tabs.forEach(function(t) {
+        const sideBtn = document.getElementById(`side-${t}`);
+        if (sideBtn) {
+          sideBtn.classList.toggle(`active`, t === tabId);
+          if (t === tabId) sideBtn.setAttribute(`aria-current`, `page`);
+          else sideBtn.removeAttribute(`aria-current`);
+        }
         const btn = document.getElementById(`tab-${t}`);
         const panel = document.getElementById(`panel-${t}`);
         if (btn) btn.setAttribute(`aria-selected`, t === tabId ? `true` : `false`);
@@ -2979,6 +3246,11 @@
         if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
           const saved = await window.notebookAppApi.getAppState();
           if (saved && typeof saved === `object`) {
+            // One-time UI migration: preserve all study data, but land on the new dashboard.
+            if (!saved.uiVersion) {
+              saved.activeTab = `dashboard`;
+              saved.uiVersion = 2;
+            }
             appState = Object.assign(cloneDefaultState(), saved);
           }
         }
@@ -3008,7 +3280,9 @@
       renderTermsGrid();
       renderContrastsAndConnections();
       renderSeminarsAndScope();
-      switchTab(appState.activeTab || `dossiers`);
+      applyTheme(document.documentElement.dataset.theme || `light`);
+      const validTabs = [`dashboard`, `dossiers`, `quiz`, `glossary`, `seminars`];
+      switchTab(validTabs.includes(appState.activeTab) ? appState.activeTab : `dashboard`);
       refreshIcons();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
